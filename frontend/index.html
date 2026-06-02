@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Bancario - Créditos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Global Bank <span>| Portal de Créditos</span></h1>
+    </div>
+
+    <div class="container">
+        <!-- Panel Izquierdo: Formularios -->
+        <div class="left-panel">
+            <div class="card">
+                <h2>1. Registrar Cliente</h2>
+                <form id="clientForm">
+                    <input type="text" id="clientCedula" placeholder="Número de Cédula" required>
+                    <input type="text" id="clientName" placeholder="Nombre completo" required>
+                    <input type="email" id="clientEmail" placeholder="Correo electrónico" required>
+                    <input type="text" id="clientPhone" placeholder="Teléfono" required>
+                    <button type="submit">Registrar Cliente</button>
+                </form>
+                <div id="clientMsg" class="msg"></div>
+            </div>
+
+            <div class="card">
+                <h2>2. Otorgar Crédito</h2>
+                <form id="creditForm">
+                    <input type="text" id="creditCedula" placeholder="Cédula del Cliente" required>
+                    <input type="number" id="creditAmount" placeholder="Monto solicitado ($)" required>
+                    <select id="creditCategory" required>
+                        <option value="" disabled selected>Seleccione la categoría</option>
+                        <option value="PERSONAL">Personal</option>
+                        <option value="HIPOTECARIO">Hipotecario</option>
+                        <option value="VEHICULO">Vehículo</option>
+                    </select>
+                    <button type="submit">Solicitar Crédito</button>
+                </form>
+                <div id="creditMsg" class="msg"></div>
+            </div>
+
+            <div class="card danger-card">
+                <h2>3. Eliminar Cliente</h2>
+                <form id="deleteForm">
+                    <input type="text" id="deleteCedula" placeholder="Cédula a eliminar" required>
+                    <button type="submit" class="btn-danger">Eliminar Cliente</button>
+                </form>
+                <div id="deleteMsg" class="msg"></div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho: Resultados e Historial -->
+        <div class="right-panel">
+            <div class="card">
+                <h2>Listado de Clientes</h2>
+                <button onclick="loadClients()" class="btn-secondary">Actualizar Lista</button>
+                <div class="table-container">
+                    <table id="clientsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cédula</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <!-- Panel Inferior: Nueva Consulta -->
+        <div class="full-panel" style="margin-top: 20px;">
+            <div class="card">
+                <h2>Consulta General y por Cédula</h2>
+                <div class="filter-group">
+                    <input type="text" id="searchCedula" placeholder="Ingrese cédula (vacío para ver todos)">
+                    <button onclick="loadCreditsByCedulaOrAll()" class="btn-secondary">Buscar Créditos</button>
+                </div>
+                <div class="table-container">
+                    <table id="allCreditsTable">
+                        <thead>
+                            <tr>
+                                <th>ID Crédito</th>
+                                <th>Cliente (Cédula)</th>
+                                <th>Categoría</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

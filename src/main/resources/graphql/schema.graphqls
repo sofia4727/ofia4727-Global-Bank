@@ -1,0 +1,43 @@
+type Client {
+    id: ID!
+    cedula: String
+    name: String!
+    email: String!
+    phone: String!
+    credits: [Credit!]!
+}
+
+type Credit {
+    id: ID!
+    amount: Float!
+    status: Status!
+    category: Category!
+    client: Client!
+}
+
+enum Status {
+    PENDING
+    APPROVED
+    REJECTED
+}
+
+enum Category {
+    MORTGAGE
+    VEHICLE
+    PERSONAL
+}
+
+type Query {
+    creditStatus(id: ID!): Credit
+    creditsByCategory(category: Category!): [Credit]
+    allCredits: [Credit]
+    creditsByCedula(cedula: String!): [Credit]
+    allClients: [Client]
+}
+
+type Mutation {
+    createClient(cedula: String!, name: String!, email: String!, phone: String!): Client
+    grantCredit(clientId: ID!, amount: Float!, category: Category!): Credit
+    solicitarCredito(cedula: String!, amount: Float!, category: Category!): Credit
+    deleteClient(cedula: String!): Boolean
+}
